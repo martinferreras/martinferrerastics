@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informática Educativa - Presentación Multimedia Completa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: none;
+            padding: 40px 60px;
+            animation: slideIn 0.8s ease-out;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .slide::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .slide::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 4px;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Diapositiva 1 - Portada */
+        .slide1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            text-align: center;
+        }
+
+        .slide1 h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 72px;
+            color: #ffffff;
+            margin-bottom: 30px;
+            font-weight: 700;
+            animation: fadeIn 1s ease-out, pulse 2s infinite;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+        }
+
+        .slide1 h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 42px;
+            color: #fbbf24;
+            margin-bottom: 40px;
+            font-weight: 600;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .slide1 p {
+            font-size: 28px;
+            color: #e0e7ff;
+            animation: fadeIn 2s ease-out;
+            margin-bottom: 15px;
+        }
+
+        .author {
+            font-family: 'Poppins', sans-serif;
+            font-size: 36px;
+            color: #fbbf24;
+            font-weight: 600;
+            margin-top: 50px;
+            padding: 20px 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            animation: fadeIn 2.5s ease-out;
+        }
+
+        .icon-tech {
+            font-size: 120px;
+            margin: 40px 0;
+            animation: bounce 2s infinite;
+        }
+
+        /* Diapositiva 2 - ¿Qué es? */
+        .slide2 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .content-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 30px;
+            max-width: 1200px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: fadeIn 1s ease-out;
+        }
+
+        .slide2 h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 56px;
+            color: #dc2626;
+            margin-bottom: 30px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .slide2 p {
+            font-family: 'Roboto', sans-serif;
+            font-size: 26px;
+            color: #1f2937;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        .highlight {
+            color: #7c3aed;
+            font-weight: 500;
+        }
+
+        /* Diapositiva 3 - Historia */
+        .slide3 {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            justify-content: flex-start !important;
+            padding-top: 30px !important;
+        }
+
+        .slide3 h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 48px;
+            color: #065f46;
+            margin-bottom: 30px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .timeline {
+            max-width: 1100px;
+            width: 100%;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item {
+            background: white;
+            padding: 25px 30px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border-left: 6px solid #059669;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .timeline-item h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 26px;
+            color: #047857;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .timeline-item p {
+            font-size: 19px;
+            color: #374151;
+            line-height: 1.5;
+        }
+
+        /* Diapositiva 4 - Características */
+        .slide4 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .slide4 h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 58px;
+            color: #ffffff;
+            margin-bottom: 50px;
+            font-weight: 600;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1400px;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 28px;
+            color: #1e40af;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .card p {
+            font-size: 20px;
+            color: #374151;
+            line-height: 1.6;
+        }
+
+        /* Diapositiva 5 - Pilares */
+        .slide5 {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+        }
+
+        .slide5 h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 58px;
+            color: #be123c;
+            margin-bottom: 50px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 35px;
+            max-width: 1300px;
+        }
+
+        .pillar-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            animation: fadeIn 1.3s ease-out;
+        }
+
+        .pillar-card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 32px;
+            color: #dc2626;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .pillar-card p {
+            font-size: 22px;
+            color: #1f2937;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        /* Diapositiva 6 - Herramientas */
+        .slide6 {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .slide6 h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 56px;
+            color: #7c2d12;
+            margin-bottom: 45px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            max-width: 1400px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .tool-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            transition: all 0.3s;
+        }
+
+        .tool-card:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+        }
+
+        .tool-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+            animation: bounce 2s infinite;
+        }
+
+        .tool-card h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 22px;
+            color: #be123c;
+            font-weight: 600;
+        }
+
+        /* Diapositiva 7 - Software Educativo */
+        .slide7 {
+            background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);
+            justify-content: flex-start !important;
+            padding-top: 30px !important;
+        }
+
+        .slide7 h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 48px;
+            color: #581c87;
+            margin-bottom: 30px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .software-list {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px 35px;
+            border-radius: 25px;
+            max-width: 1100px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            margin-bottom: 40px;
+        }
+
+        .software-category {
+            margin-bottom: 25px;
+        }
+
+        .software-category h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 28px;
+            color: #7c3aed;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .software-category ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .software-category li {
+            font-size: 19px;
+            color: #374151;
+            margin-bottom: 10px;
+            padding-left: 35px;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .software-category li:before {
+            content: "💻";
+            position: absolute;
+            left: 0;
+            font-size: 20px;
+        }
+
+        /* Diapositiva 8 - Beneficios */
+        .slide8 {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+
+        .slide8 h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 58px;
+            color: #065f46;
+            margin-bottom: 40px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .benefits-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            max-width: 1200px;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        .benefit-item {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px 40px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            animation: fadeIn 1.5s ease-out;
+            transition: transform 0.3s;
+        }
+
+        .benefit-item:hover {
+            transform: translateX(20px);
+        }
+
+        .benefit-number {
+            font-family: 'Poppins', sans-serif;
+            font-size: 48px;
+            color: #059669;
+            font-weight: 700;
+            min-width: 70px;
+        }
+
+        .benefit-text {
+            font-size: 24px;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+
+        /* Diapositiva 9 - Metodologías */
+        .slide9 {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        }
+
+        .slide9 h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 56px;
+            color: #92400e;
+            margin-bottom: 45px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .methodology-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 35px;
+            max-width: 1300px;
+        }
+
+        .methodology-card {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            animation: fadeIn 1.3s ease-out;
+        }
+
+        .methodology-card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 32px;
+            color: #dc2626;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .methodology-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .methodology-card li {
+            font-size: 22px;
+            color: #374151;
+            margin-bottom: 12px;
+            padding-left: 30px;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .methodology-card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #059669;
+            font-weight: bold;
+            font-size: 24px;
+        }
+
+        /* Diapositiva 10 - Competencias Digitales */
+        .slide10 {
+            background: linear-gradient(135deg, #ff6e7f 0%, #bfe9ff 100%);
+        }
+
+        .slide10 h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 56px;
+            color: #991b1b;
+            margin-bottom: 40px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .competencies-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1400px;
+        }
+
+        .competency-box {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            animation: fadeIn 1.4s ease-out;
+        }
+
+        .competency-icon {
+            font-size: 70px;
+            margin-bottom: 20px;
+        }
+
+        .competency-box h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 26px;
+            color: #1e40af;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .competency-box p {
+            font-size: 20px;
+            color: #374151;
+            line-height: 1.6;
+        }
+
+        /* Diapositiva 11 - Rol del Docente */
+        .slide11 {
+            background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+            justify-content: flex-start !important;
+            padding-top: 30px !important;
+        }
+
+        .slide11 h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 48px;
+            color: #5b21b6;
+            margin-bottom: 30px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .role-content {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 35px 40px;
+            border-radius: 25px;
+            max-width: 1100px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            margin-bottom: 40px;
+        }
+
+        .role-section {
+            margin-bottom: 28px;
+        }
+
+        .role-section h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 28px;
+            color: #7c3aed;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .role-section p {
+            font-size: 20px;
+            color: #1f2937;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        /* Diapositiva 12 - Entornos Virtuales */
+        .slide12 {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            justify-content: flex-start !important;
+            padding-top: 30px !important;
+        }
+
+        .slide12 h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 48px;
+            color: #065f46;
+            margin-bottom: 30px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .environments-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            max-width: 1200px;
+            margin-bottom: 40px;
+        }
+
+        .environment-card {
+            background: white;
+            padding: 30px 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            animation: fadeIn 1.3s ease-out;
+        }
+
+        .environment-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 26px;
+            color: #047857;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .environment-card p {
+            font-size: 18px;
+            color: #374151;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .environment-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .environment-card li {
+            font-size: 17px;
+            color: #374151;
+            margin-bottom: 8px;
+            padding-left: 28px;
+            position: relative;
+        }
+
+        .environment-card li:before {
+            content: "🌐";
+            position: absolute;
+            left: 0;
+            font-size: 18px;
+        }
+
+        /* Diapositiva 13 - Desafíos */
+        .slide13 {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+        }
+
+        .slide13 h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 58px;
+            color: #be123c;
+            margin-bottom: 40px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .challenges-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            max-width: 1300px;
+        }
+
+        .challenge-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 35px;
+            border-radius: 20px;
+            border-left: 8px solid #dc2626;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            animation: fadeIn 1.4s ease-out;
+        }
+
+        .challenge-box h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 28px;
+            color: #991b1b;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .challenge-box p {
+            font-size: 22px;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+
+        /* Diapositiva 14 - Evaluación Digital */
+        .slide14 {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            justify-content: flex-start !important;
+            padding-top: 30px !important;
+        }
+
+        .slide14 h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 48px;
+            color: #92400e;
+            margin-bottom: 30px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .evaluation-content {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 35px 40px;
+            border-radius: 25px;
+            max-width: 1100px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            margin-bottom: 40px;
+        }
+
+        .evaluation-types {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .eval-type {
+            padding: 20px 25px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+        }
+
+        .eval-type h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 24px;
+            color: #78350f;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .eval-type p {
+            font-size: 17px;
+            color: #1f2937;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        /* Diapositiva 15 - Futuro */
+        .slide15 {
+            background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);
+            text-align: center;
+        }
+
+        .slide15 h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 60px;
+            color: #581c87;
+            margin-bottom: 50px;
+            font-weight: 700;
+            animation: pulse 2s infinite;
+        }
+
+        .future-content {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 50px;
+            border-radius: 30px;
+            max-width: 1100px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.2);
+        }
+
+        .future-icons {
+            display: flex;
+            justify-content: space-around;
+            margin: 40px 0;
+            font-size: 70px;
+        }
+
+        .future-icon {
+            animation: bounce 2s infinite;
+        }
+
+        .future-text {
+            font-size: 26px;
+            color: #1f2937;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        /* Diapositiva 16 - Recomendaciones */
+        .slide16 {
+            background: linear-gradient(135deg, #fbc7d4 0%, #9796f0 100%);
+            justify-content: flex-start !important;
+            padding-top: 30px !important;
+        }
+
+        .slide16 h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 46px;
+            color: #5b21b6;
+            margin-bottom: 30px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .recommendations-list {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px 35px;
+            border-radius: 25px;
+            max-width: 1100px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            margin-bottom: 40px;
+        }
+
+        .recommendation-item {
+            padding: 20px 25px;
+            margin-bottom: 18px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+        }
+
+        .recommendation-item h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 24px;
+            color: #5b21b6;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .recommendation-item p {
+            font-size: 18px;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+
+        /* Diapositiva 17 - Conclusión */
+        .slide17 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            text-align: center;
+        }
+
+        .slide17 h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 64px;
+            color: #fbbf24;
+            margin-bottom: 40px;
+            font-weight: 700;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .conclusion-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 30px;
+            max-width: 1000px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .conclusion-box p {
+            font-size: 28px;
+            color: #1f2937;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .thank-you {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 48px;
+            color: #7c3aed;
+            font-weight: 600;
+            margin-top: 30px;
+            animation: pulse 2s infinite;
+        }
+
+        /* Controles de navegación */
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .control-btn {
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .control-btn:hover {
+            transform: scale(1.1);
+            background: white;
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px 25px;
+            border-radius: 30px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Control de audio */
+        .audio-control {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .audio-control:hover {
+            transform: scale(1.1);
+            background: white;
+        }
+
+        .audio-wave {
+            display: flex;
+            gap: 5px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .wave-bar {
+            width: 6px;
+            background: #7c3aed;
+            border-radius: 3px;
+            animation: wave 1s infinite ease-in-out;
+        }
+
+        .wave-bar:nth-child(1) { height: 20px; animation-delay: 0s; }
+        .wave-bar:nth-child(2) { height: 35px; animation-delay: 0.1s; }
+        .wave-bar:nth-child(3) { height: 50px; animation-delay: 0.2s; }
+        .wave-bar:nth-child(4) { height: 35px; animation-delay: 0.3s; }
+        .wave-bar:nth-child(5) { height: 20px; animation-delay: 0.4s; }
+
+        @keyframes wave {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(1.5); }
+        }
+
+        .video-container {
+            width: 300px;
+            height: 200px;
+            background: #000;
+            border-radius: 15px;
+            margin: 20px auto;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .video-play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: #dc2626;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+        }
+
+        @media print {
+            .controls, .slide-counter, .audio-control {
+                display: none;
+            }
+            .slide {
+                page-break-after: always;
+                position: relative !important;
+                display: block !important;
+                height: 100vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Diapositiva 1: Portada -->
+        <div class="slide slide1 active">
+            <div class="icon-tech">💻📱🎓</div>
+            <h1>INFORMÁTICA EDUCATIVA</h1>
+            <h2>Tecnologías en el Diseño Curricular</h2>
+            <p><strong>Gestión Creativa del Aprendizaje Digital</strong></p>
+            <div class="author">
+                <strong>Licdo. Martin Ferreras Melo</strong>
+            </div>
+        </div>
+
+        <!-- Diapositiva 2: ¿Qué es? -->
+        <div class="slide slide2">
+            <div class="content-box">
+                <h2>¿Qué es la Informática Educativa?</h2>
+                <p>La <span class="highlight"><strong>Informática Educativa</strong></span> es una disciplina interdisciplinaria que integra las tecnologías de la información y comunicación (TIC) en los procesos de enseñanza y aprendizaje de manera pedagógica, sistemática y estratégica.</p>
+                <p>Su objetivo fundamental es <strong>TRANSFORMAR LA EDUCACIÓN</strong> mediante el uso inteligente de herramientas digitales que faciliten la construcción activa del conocimiento, promoviendo el pensamiento crítico, la creatividad y las competencias del siglo XXI.</p>
+                <p>Va más allá del simple uso de computadoras: implica un <span class="highlight">cambio paradigmático</span> en la forma de enseñar y aprender, convirtiendo el aula tradicional en un <strong>ecosistema digital interactivo, colaborativo y personalizado</strong>, donde estudiantes y docentes son protagonistas activos y co-constructores del proceso educativo.</p>
+                <div class="audio-wave">
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diapositiva 3: Historia y Evolución -->
+        <div class="slide slide3">
+            <h2>HISTORIA Y EVOLUCIÓN</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>📼 Década de 1960-1970</h3>
+                    <p><strong>Enseñanza Asistida por Computadora (CAI):</strong> Primeros programas educativos basados en mainframes. Los estudiantes interactuaban con sistemas de preguntas y respuestas básicas.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>💾 Década de 1980</h3>
+                    <p><strong>Computadoras Personales:</strong> Llegada de las PC al aula. Software educativo como Logo y programas de drill and practice. Inicio de la alfabetización digital masiva.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>🌐 Década de 1990</h3>
+                    <p><strong>Internet y Multimedia:</strong> Acceso a información global. CD-ROMs educativos interactivos. Primeros entornos virtuales de aprendizaje.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>📱 Década de 2000-2010</h3>
+                    <p><strong>Web 2.0 y Redes Sociales:</strong> Aprendizaje colaborativo en línea. Plataformas LMS (Moodle, Blackboard). Contenido generado por usuarios.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>☁️ Década de 2010-Presente</h3>
+                    <p><strong>Cloud Computing, IA y Personalización:</strong> Google Classroom, recursos en la nube, inteligencia artificial adaptativa, realidad virtual, gamificación avanzada y aprendizaje móvil ubicuo.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diapositiva 4: Características Principales -->
+        <div class="slide slide4">
+            <h2>CARACTERÍSTICAS PRINCIPALES</h2>
+            <div class="cards-container">
+                <div class="card">
+                    <div class="card-icon">🎯</div>
+                    <h3>Interactividad</h3>
+                    <p>Permite la participación activa mediante contenidos dinámicos, simulaciones y experiencias multimedia que involucran al estudiante.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🌐</div>
+                    <h3>Conectividad</h3>
+                    <p>Facilita el acceso instantáneo a recursos educativos globales y la comunicación sincrónica y asincrónica con comunidades de aprendizaje.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">👥</div>
+                    <h3>Colaboración</h3>
+                    <p>Fomenta el trabajo en equipo mediante plataformas digitales que permiten la construcción colectiva del conocimiento.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎨</div>
+                    <h3>Creatividad</h3>
+                    <p>Estimula el pensamiento creativo e innovador a través de herramientas de diseño, programación y producción multimedia.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">⚡</div>
+                    <h3>Flexibilidad</h3>
+                    <p>Se adapta a diferentes ritmos, estilos y necesidades de aprendizaje, permitiendo experiencias personalizadas para cada estudiante.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📊</div>
+                    <h3>Evaluación Continua</h3>
+                    <p>Proporciona retroalimentación inmediata y análisis detallado del progreso, identificando fortalezas y áreas de mejora.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diapositiva 5: Pilares Fundamentales -->
+        <div class="slide slide5">
+            <h2>PILARES FUNDAMENTALES</h2>
+            <div class="pillars-grid">
+                <div class="pillar-card">
+                    <h3>🏛️ Pilar Pedagógico</h3>
+                    <p>Se fundamenta en teorías constructivistas, conectivistas y del aprendizaje significativo. El estudiante construye su propio conocimiento a través de la exploración, experimentación y colaboración.</p>
+                    <p><strong>Énfasis:</strong> El aprendizaje activo, la metacognición y el desarrollo de competencias transversales como pensamiento crítico, resolución de problemas y creatividad.</p>
+                </div>
+                <div class="pillar-card">
+                    <h3>💻 Pilar Tecnológico</h3>
+                    <p>Integra hardware, software, redes e internet como medios para facilitar y enriquecer el proceso educativo. No se trata de tecnología por tecnología, sino de herramientas al servicio del aprendizaje.</p>
+                    <p><strong>Énfasis:</strong> Selección crítica de tecnologías apropiadas, alfabetización digital y uso ético y responsable de las TIC.</p>
+                </div>
+                <div class="pillar-card">
+                    <h3>🎓 Pilar Didáctico</h3>
+                    <p>Define las estrategias metodológicas, técnicas y recursos que el docente utiliza para mediar el aprendizaje con tecnología. Implica diseño instruccional innovador y contextualizado.</p>
+                    <p><strong>Énfasis:</strong> Planificación de actividades significativas, secuenciación lógica de contenidos y evaluación formativa continua.</p>
+                </div>
+                <div class="pillar-card">
+                    <h3>🌟 Pilar Axiológico</h3>
+                    <p>Promueve valores como la ética digital, ciudadanía responsable, respeto a la propiedad intelectual, privacidad y seguridad en línea.</p>
+                    <p><strong>Énfasis:</strong> Formación integral del estudiante, desarrollo de competencias socioemocionales y conciencia crítica sobre el impacto social de la tecnología.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diapositiva 6: Herramientas Digitales Clave -->
+        <div class="slide slide6">
+            <h2>HERRAMIENTAS DIGITALES CLAVE</h2>
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-icon">📝</div>
+                    <h4>Google Classroom</h4>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">🎮</div>
+                    <h4>Kahoot!</h4>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">📊</div>
+                    <h4>Canva</h4>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">🎥</div>
+                    <h4>Zoom</h4>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">💡</div>
+                    <h4>Genially</h4>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">🗺️</div>
+                    <h4>Padlet</h4>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">📚</div>
+                    <h4>Moodle</h4>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">🎯</div>
+                    <h4>Quizizz</h4>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">🎬</div>
+                    <h4>Edpuzzle</h4>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">🧩</div>
+                    <h4>Nearpod</h4>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">📖</div>
+                    <h4>Flipgrid</h4>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">🔬</div>
+                    <h4>PhET Simulations</h4>
+                </div>
+            </div>
+            <div class="video-container">
+                <div class="video-play">▶️</div>
+            </div>
+        </div>
+
+        <!-- Diapositiva 7: Software Educativo -->
+        <div class="slide slide7">
+            <h2>TIPOS DE SOFTWARE EDUCATIVO</h2>
+            <div class="software-list">
+                <div class="software-category">
+                    <h3>📚 Tutoriales</h3>
+                    <ul>
+                        <li><strong>Duolingo:</strong> Aprendizaje de idiomas gamificado</li>
+                        <li><strong>Khan Academy:</strong> Lecciones interactivas de matemáticas, ciencias y más</li>
+                        <li><strong>Coursera/edX:</strong> Cursos universitarios en línea masivos y abiertos</li>
+                    </ul>
+                </div>
+                <div class="software-category">
+                    <h3>🎯 Ejercitación y Práctica</h3>
+                    <ul>
+                        <li><strong>Quizlet:</strong> Tarjetas de estudio y juegos de memoria</li>
+                        <li><strong>Mathway:</strong> Resolución paso a paso de problemas matemáticos</li>
+                        <li><strong>Duolingo ABC:</strong> Práctica de lectura para niños</li>
+                    </ul>
+                </div>
+                <div class="software-category">
+                    <h3>🧪 Simuladores</h3>
+                    <ul>
+                        <li><strong>PhET Interactive Simulations:</strong> Física, química, biología y matemáticas</li>
+                        <li><strong>GeoGebra:</strong> Matemáticas dinámicas y geometría interactiva</li>
+                        <li><strong>Labster:</strong> Laboratorios virtuales de ciencias</li>
+                    </ul>
+                </div>
+                <div class="software-category">
+                    <h3>🎨 Constructores</h3>
+                    <ul>
+                        <li><strong>Scratch:</strong> Programación visual por bloques para niños</li>
+                        <li><strong>Tinkercad:</strong> Diseño 3D y electrónica para principiantes</li>
+                        <li><strong>Minecraft Education:</strong> Construcción creativa y aprendizaje basado en juegos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diapositiva 8: Beneficios para el Aprendizaje -->
+        <div class="slide slide8">
+            <h2>BENEFICIOS PARA EL APRENDIZAJE</h2>
+            <div class="benefits-container">
+                <div class="benefit-item">
+                    <div class="benefit-number">01</div>
+                    <div class="benefit-text"><strong>MOTIVACIÓN INCREMENTADA:</strong> La tecnología aumenta significativamente el interés, la curiosidad y la participación activa de los estudiantes, convirtiendo el aprendizaje en una experiencia atractiva y relevante.</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-number">02</div>
+                    <div class="benefit-text"><strong>PERSONALIZACIÓN DEL APRENDIZAJE:</strong> Permite adaptar contenidos, ritmos y estrategias según las necesidades, intereses y estilos de aprendizaje individuales de cada estudiante, respetando la diversidad.</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-number">03</div>
+                    <div class="benefit-text"><strong>ACCESO DEMOCRATIZADO:</strong> Elimina barreras geográficas, temporales y económicas, democratizando el acceso a recursos educativos de calidad mundial para todos los estudiantes.</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-number">04</div>
+                    <div class="benefit-text"><strong>DESARROLLO DE COMPETENCIAS DIGITALES:</strong> Prepara a los estudiantes con habilidades tecnológicas esenciales para el siglo XXI: alfabetización digital, pensamiento computacional, ciudadanía digital.</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-number">05</div>
+                    <div class="benefit-text"><strong>RETROALIMENTACIÓN INMEDIATA:</strong> Facilita la evaluación continua, feedback instantáneo y corrección oportuna, permitiendo a los estudiantes monitorear su progreso y ajustar estrategias.</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-number">06</div>
+                    <div class="benefit-text"><strong>COLABORACIÓN GLOBAL:</strong> Conecta a estudiantes con pares, expertos y comunidades de aprendizaje alrededor del mundo, promoviendo perspectivas multiculturales y trabajo colaborativo.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diapositiva 9: Metodologías Activas con TIC -->
+        <div class="slide slide9">
+            <h2>Metodologías Activas con TIC</h2>
+            <div class="methodology-grid">
+                <div class="methodology-card">
+                    <h3>🔄 Flipped Classroom (Aula Invertida)</h3>
+                    <ul>
+                        <li>Estudiantes revisan videos y materiales en casa</li>
+                        <li>El tiempo presencial se dedica a actividades prácticas y resolución de problemas</li>
+                        <li>Mayor interacción docente-estudiante y entre pares</li>
+                        <li>Aprendizaje a ritmo personalizado y autodirigido</li>
+                        <li>Desarrollo de autonomía y responsabilidad</li>
+                    </ul>
+                </div>
+                <div class="methodology-card">
+                    <h3>🎯 Gamificación Educativa</h3>
+                    <ul>
+                        <li>Aplicación de mecánicas de juego en contextos educativos</li>
+                        <li>Sistemas de puntos, insignias, niveles y recompensas</li>
+                        <li>Narrativas inmersivas que contextualizan el aprendizaje</li>
+                        <li>Aumenta motivación intrínseca y compromiso</li>
+                        <li>Fomenta competencia saludable y perseverancia</li>
+                    </ul>
+                </div>
+                <div class="methodology-card">
+                    <h3>🚀 Aprendizaje Basado en Proyectos (ABP)</h3>
+                    <ul>
+                        <li>Resolución de problemas reales y significativos</li>
+                        <li>Trabajo colaborativo digital y presencial</li>
+                        <li>Desarrollo de productos tangibles y presentables</li>
+                        <li>Integración interdisciplinaria de conocimientos</li>
+                        <li>Desarrollo de habilidades del siglo XXI</li>
+                    </ul>
+                </div>
+                <div class="methodology-card">
+                    <h3>🌍 Aprendizaje Colaborativo en Línea</h3>
+                    <ul>
+                        <li>Trabajo en equipo mediante plataformas virtuales</li>
+                        <li>Uso de wikis, foros, documentos compartidos</li>
+                        <li>Comunicación sincrónica (videoconferencias) y asincrónica (foros)</li>
+                        <li>Construcción colectiva y negociación de significados</li>
+                        <li>Desarrollo de habilidades sociales digitales</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diapositiva 10: Competencias Digitales -->
+        <div class="slide slide10">
+            <h2>COMPETENCIAS DIGITALES DEL SIGLO XXI</h2>
+            <div class="competencies-grid">
+                <div class="competency-box">
+                    <div class="competency-icon">💡</div>
+                    <h3>Pensamiento Computacional</h3>
+                    <p>Resolución de problemas mediante algoritmos, descomposición, reconocimiento de patrones y abstracción.</p>
+                </div>
+                <div class="competency-box">
+                    <div class="competency-icon">🔍</div>
+                    <h3>Alfabetización Digital</h3>
+                    <p>Búsqueda efectiva, evaluación crítica y uso ético de información digital.</p>
+                </div>
+                <div class="competency-box">
+                    <div class="competency-icon">🎨</div>
+                    <h3>Creación de Contenido</h3>
+                    <p>Producción multimedia: videos, podcasts, infografías, presentaciones interactivas.</p>
+                </div>
+                <div class="competency-box">
+                    <div class="competency-icon">🤝</div>
+                    <h3>Colaboración Digital</h3>
+                    <p>Trabajo en equipo efectivo usando herramientas colaborativas en línea.</p>
+                </div>
+                <div class="competency-box">
+                    <div class="competency-icon">🛡️</div>
+                    <h3>Ciudadanía Digital</h3>
+                    <p>Comportamiento ético, seguro y responsable en entornos digitales.</p>
+                </div>
+                <div class="competency-box">
+                    <div class="competency-icon">📱</div>
+                    <h3>Comunicación Virtual</h3>
+                    <p>Expresión clara y efectiva en diferentes plataformas y formatos digitales.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diapositiva 11: Rol del Docente -->
+        <div class="slide slide11">
+            <h2>ROL DEL DOCENTE EN LA ERA DIGITAL</h2>
+            <div class="role-content">
+                <div class="role-section">
+                    <h3>🎯 Facilitador del Aprendizaje</h3>
+                    <p>El docente deja de ser el único transmisor de conocimiento para convertirse en un <strong>guía, mediador y facilitador</strong> que orienta a los estudiantes en su proceso de construcción del conocimiento.</p>
+                    <p>Diseña experiencias de aprendizaje significativas, plantea desafíos cognitivos y proporciona andamiaje cuando es necesario.</p>
+                </div>
+                <div class="role-section">
+                    <h3>💻 Curador de Contenidos Digitales</h3>
+                    <p>Selecciona, organiza y recomienda recursos educativos digitales de calidad, <strong>filtrando la abundancia de información</strong> disponible en internet.</p>
+                    <p>Evalúa críticamente la pertinencia, confiabilidad y valor pedagógico de los recursos tecnológicos.</p>
+                </div>
+                <div class="role-section">
+                    <h3>🚀 Innovador Pedagógico</h3>
+                    <p>Experimenta con <strong>metodologías activas e innovadoras</strong>, integrando creativamente la tecnología en el diseño curricular.</p>
+                    <p>Se mantiene actualizado, aprende continuamente y se adapta a las necesidades cambiantes de sus estudiantes.</p>
+                </div>
+                <div class="role-section">
+                    <h3>🌟 Modelo de Ciudadanía Digital</h3>
+                    <p>Demuestra con el ejemplo el <strong>uso ético, responsable y crítico</strong> de las tecnologías.</p>
+                    <p>Promueve valores como el respeto, la empatía, la privacidad y la seguridad en entornos digitales.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diapositiva 12: Entornos Virtuales de Aprendizaje -->
+        <div class="slide slide12">
+            <h2>ENTORNOS VIRTUALES DE APRENDIZAJE (EVA)</h2>
+            <div class="environments-grid">
+                <div class="environment-card">
+                    <h3>🏫 LMS (Learning Management Systems)</h3>
+                    <p>Plataformas que gestionan, administran y distribuyen actividades de formación en línea.</p>
+                    <ul>
+                        <li>Moodle (código abierto y personalizable)</li>
+                        <li>Google Classroom (integración con G Suite)</li>
+                        <li>Canvas (interfaz intuitiva y moderna)</li>
+                        <li>Blackboard (institucional y robusto)</li>
+                    </ul>
+                    <p><strong>Funcionalidades:</strong> Gestión de cursos, entrega de tareas, foros, calificaciones, seguimiento del progreso.</p>
+                </div>
+                <div class="environment-card">
+                    <h3>📹 Plataformas de Videoconferencia</h3>
+                    <p>Herramientas para clases sincrónicas y reuniones virtuales en tiempo real.</p>
+                    <ul>
+                        <li>Zoom (salas de grupos, pizarra compartida)</li>
+                        <li>Microsoft Teams (integración Office 365)</li>
+                        <li>Google Meet (simplicidad y accesibilidad)</li>
+                        <li>Webex (seguridad empresarial)</li>
+                    </ul>
+                    <p><strong>Funcionalidades:</strong> Video en vivo, chat, compartir pantalla, grabación de sesiones, salas de trabajo.</p>
+                </div>
+                <div class="environment-card">
+                    <h3>☁️ Almacenamiento en la Nube</h3>
+                    <p>Espacios virtuales para guardar, organizar y compartir archivos y recursos educativos.</p>
+                    <ul>
+                        <li>Google Drive (colaboración en tiempo real)</li>
+                        <li>Dropbox (sincronización automática)</li>
+                        <li>OneDrive (integración con Microsoft)</li>
+                        <li>iCloud (ecosistema Apple)</li>
+                    </ul>
+                    <p><strong>Ventajas:</strong> Acceso desde cualquier dispositivo, trabajo colaborativo, copias de seguridad automáticas.</p>
+                </div>
+                <div class="environment-card">
+                    <h3>🎮 Entornos Inmersivos</h3>
+                    <p>Espacios de aprendizaje basados en realidad virtual, aumentada y simulaciones 3D.</p>
+                    <ul>
+                        <li>Second Life (mundos virtuales educativos)</li>
+                        <li>Minecraft Education (construcción creativa)</li>
+                        <li>Google Expeditions (tours virtuales inmersivos)</li>
+                        <li>Labster (laboratorios virtuales avanzados)</li>
+                    </ul>
+                    <p><strong>Impacto:</strong> Experiencias sensoriales ricas, experimentación sin riesgos, engagement elevado.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diapositiva 13: Desafíos y Soluciones -->
+        <div class="slide slide13">
+            <h2>DESAFÍOS Y SOLUCIONES</h2>
+            <div class="challenges-container">
+                <div class="challenge-box">
+                    <h3>⚠️ Brecha Digital</h3>
+                    <p><strong>Problema:</strong> Desigualdad en el acceso a dispositivos, conectividad a internet y competencias digitales entre estudiantes de diferentes contextos socioeconómicos.</p>
+                    <p><strong>Soluciones:</strong> Programas gubernamentales de préstamo de equipos, alianzas con proveedores de internet, creación de contenidos de bajo consumo de datos, bibliotecas digitales comunitarias.</p>
+                </div>
+                <div class="challenge-box">
+                    <h3>📚 Capacitación Docente Insuficiente</h3>
+                    <p><strong>Problema:</strong> Muchos docentes carecen de formación continua en competencias digitales y estrategias pedagógicas innovadoras con TIC.</p>
+                    <p><strong>Soluciones:</strong> Programas de desarrollo profesional continuo, talleres prácticos, comunidades de práctica docente, mentorías entre pares, certificaciones en competencias digitales.</p>
+                </div>
+                <div class="challenge-box">
+                    <h3>🔒 Seguridad y Privacidad Digital</h3>
+                    <p><strong>Problema:</strong> Riesgos de ciberbullying, robo de identidad, exposición a contenidos inapropiados y violación de la privacidad de datos estudiantiles.</p>
+                    <p><strong>Soluciones:</strong> Políticas institucionales claras de uso aceptable, educación en ciudadanía digital, filtros de contenido, protocolos de seguridad, concientización sobre huella digital.</p>
+                </div>
+                <div class="challenge-box">
+                    <h3>💰 Recursos Económicos Limitados</h3>
+                    <p><strong>Problema:</strong> Altos costos de implementación, mantenimiento de infraestructura tecnológica y adquisición de licencias de software.</p>
+                    <p><strong>Soluciones:</strong> Priorizar software libre y de código abierto (Moodle, LibreOffice), recursos educativos abiertos (REA), modelos BYOD (Bring Your Own Device), alianzas público-privadas.</p>
+                </div>
+                <div class="challenge-box">
+                    <h3>⏰ Resistencia al Cambio</h3>
+                    <p><strong>Problema:</strong> Actitudes tradicionales, miedo a la tecnología y resistencia institucional a transformar prácticas pedagógicas arraigadas.</p>
+                    <p><strong>Soluciones:</strong> Sensibilización sobre beneficios, implementación gradual, apoyo técnico-pedagógico constante, reconocimiento de logros, cultura institucional innovadora.</p>
+                </div>
+                <div class="challenge-box">
+                    <h3>📊 Evaluación del Aprendizaje Digital</h3>
+                    <p><strong>Problema:</strong> Dificultad para diseñar evaluaciones auténticas que midan competencias complejas más allá del conocimiento factual.</p>
+                    <p><strong>Soluciones:</strong> Uso de e-portfolios, rúbricas digitales, evaluación por pares, proyectos colaborativos, análisis de datos de aprendizaje (learning analytics).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diapositiva 14: Evaluación Digital del Aprendizaje -->
+        <div class="slide slide14">
+            <h2>EVALUACIÓN DIGITAL DEL APRENDIZAJE</h2>
+            <div class="evaluation-content">
+                <p style="font-size: 24px; color: #1f2937; margin-bottom: 30px; line-height: 1.7;">
+                    La evaluación en la informática educativa trasciende los exámenes tradicionales para convertirse en un <strong>proceso continuo, formativo y auténtico</strong> que proporciona evidencias múltiples del aprendizaje estudiantil.
+                </p>
+                <div class="evaluation-types">
+                    <div class="eval-type">
+                        <h3>📝 Evaluación Formativa Digital</h3>
+                        <p><strong>Características:</strong> Continua, retroalimentación inmediata, ajuste de estrategias pedagógicas.</p>
+                        <p><strong>Herramientas:</strong> Quizzes interactivos (Kahoot, Quizizz), formularios Google, encuestas en tiempo real (Mentimeter), foros de discusión.</p>
+                    </div>
+                    <div class="eval-type">
+                        <h3>🎯 Evaluación Sumativa Digital</h3>
+                        <p><strong>Características:</strong> Al final de unidad/curso, mide logro de objetivos, certificación de competencias.</p>
+                        <p><strong>Herramientas:</strong> Exámenes en línea seguros, proyectos finales digitales, presentaciones multimedia, portafolios electrónicos.</p>
+                    </div>
+                    <div class="eval-type">
+                        <h3>👥 Evaluación Entre Pares</h3>
+                        <p><strong>Características:</strong> Los estudiantes evalúan el trabajo de sus compañeros usando criterios establecidos.</p>
+                        <p><strong>Herramientas:</strong> Rúbricas digitales compartidas, Peergrade, funciones de revisión en Google Docs, foros de retroalimentación.</p>
+                    </div>
+                    <div class="eval-type">
+                        <h3>🪞 Autoevaluación Digital</h3>
+                        <p><strong>Características:</strong> Reflexión metacognitiva, autoconciencia del progreso, desarrollo de autonomía.</p>
+                        <p><strong>Herramientas:</strong> Diarios de aprendizaje digitales, cuestionarios autorreflexivos, checklists de autoevaluación, e-portfolios reflexivos.</p>
+                    </div>
+                </div>
+                <div style="margin-top: 30px; padding: 25px; background: white; border-radius: 15px;">
+                    <h3 style="font-family: 'Montserrat', sans-serif; font-size: 28px; color: #92400e; margin-bottom: 15px; font-weight: 600;">📊 Learning Analytics</h3>
+                    <p style="font-size: 20px; color: #1f2937; line-height: 1.6;">El análisis de datos de aprendizaje permite a los docentes identificar patrones, predecir dificultades y personalizar intervenciones basándose en evidencias objetivas del desempeño estudiantil.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diapositiva 15: Tendencias Futuras -->
+        <div class="slide slide15">
+            <h2>🚀 TENDENCIAS Y FUTURO DE LA INFORMÁTICA EDUCATIVA</h2>
+            <div class="future-content">
+                <div class="future-icons">
+                    <div class="future-icon">🤖</div>
+                    <div class="future-icon">🥽</div>
+                    <div class="future-icon">🧠</div>
+                    <div class="future-icon">☁️</div>
+                </div>
+                <p class="future-text"><strong>INTELIGENCIA ARTIFICIAL Y APRENDIZAJE ADAPTATIVO:</strong> Sistemas inteligentes que analizan el desempeño estudiantil en tiempo real y ajustan automáticamente el contenido, la dificultad y las estrategias pedagógicas para maximizar el aprendizaje personalizado.</p>
+                <p class="future-text"><strong>REALIDAD VIRTUAL Y AUMENTADA:</strong> Experiencias inmersivas tridimensionales que transportan a los estudiantes a épocas históricas, laboratorios científicos virtuales, exploraciones espaciales o simulaciones médicas ultrarrealistas.</p>
+                <p class="future-text"><strong>BLOCKCHAIN EN EDUCACIÓN:</strong> Certificaciones digitales seguras, inalterables y verificables globalmente. Credenciales descentralizadas que permiten portabilidad de logros académicos entre instituciones.</p>
+                <p class="future-text"><strong>CLOUD COMPUTING Y EDUCACIÓN UBICUA:</strong> Acceso universal a recursos educativos de clase mundial desde cualquier dispositivo, en cualquier momento y lugar. Aprendizaje continuo a lo largo de la vida.</p>
+                <p class="future-text"><strong>INTERNET OF THINGS (IoT) EDUCATIVO:</strong> Dispositivos inteligentes conectados que recopilan datos ambientales y de comportamiento para crear experiencias de aprendizaje contextualizadas y adaptativas.</p>
+                <p class="future-text"><strong>BIG DATA Y ANALÍTICA PREDICTIVA:</strong> Minería de datos masivos para identificar patrones de aprendizaje, predecir riesgos de deserción y personalizar intervenciones preventivas.</p>
+            </div>
+        </div>
+
+        <!-- Diapositiva 16: Recomendaciones para Implementación -->
+        <div class="slide slide16">
+            <h2>RECOMENDACIONES PARA IMPLEMENTACIÓN EXITOSA</h2>
+            <div class="recommendations-list">
+                <div class="recommendation-item">
+                    <h3>1️⃣ Diagnóstico Institucional</h3>
+                    <p>Realizar un análisis exhaustivo de la infraestructura tecnológica, competencias docentes y necesidades educativas específicas antes de implementar nuevas tecnologías. <strong>No existe una solución única para todos.</strong></p>
+                </div>
+                <div class="recommendation-item">
+                    <h3>2️⃣ Planificación Estratégica</h3>
+                    <p>Desarrollar un plan de integración tecnológica a mediano y largo plazo que incluya objetivos claros, cronograma realista, asignación de recursos y mecanismos de evaluación continua.</p>
+                </div>
+                <div class="recommendation-item">
+                    <h3>3️⃣ Formación Docente Continua</h3>
+                    <p>Invertir en desarrollo profesional permanente que vaya más allá del manejo técnico de herramientas y abarque la <strong>integración pedagógica significativa</strong> de las tecnologías.</p>
+                </div>
+                <div class="recommendation-item">
+                    <h3>4️⃣ Diseño Centrado en el Estudiante</h3>
+                    <p>Priorizar las necesidades, intereses y estilos de aprendizaje de los estudiantes al seleccionar y diseñar experiencias educativas con tecnología. <strong>La pedagogía debe guiar la tecnología, no al revés.</strong></p>
+                </div>
+                <div class="recommendation-item">
+                    <h3>5️⃣ Evaluación de Impacto</h3>
+                    <p>Implementar sistemas de monitoreo y evaluación que midan el impacto real de las tecnologías en los aprendizajes estudiantiles, más allá del simple uso o satisfacción.</p>
+                </div>
+                <div class="recommendation-item">
+                    <h3>6️⃣ Cultura de Innovación</h3>
+                    <p>Fomentar una cultura institucional que valore la experimentación, tolere el error como oportunidad de aprendizaje y celebre los logros innovadores.</p>
+                </div>
+                <div class="recommendation-item">
+                    <h3>7️⃣ Inclusión y Equidad</h3>
+                    <p>Garantizar que la implementación tecnológica no acentúe desigualdades existentes, sino que promueva la <strong>democratización del acceso</strong> a oportunidades educativas de calidad.</p>
+                </div>
+                <div class="recommendation-item">
+                    <h3>8️⃣ Sostenibilidad a Largo Plazo</h3>
+                    <p>Considerar la viabilidad económica, técnica y pedagógica de las iniciativas tecnológicas para asegurar su permanencia y escalabilidad en el tiempo.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diapositiva 17: Conclusiones -->
+        <div class="slide slide17">
+            <h2>CONCLUSIONES</h2>
+            <div class="conclusion-box">
+                <p>La <strong>Informática Educativa</strong> representa una <span style="color: #7c3aed; font-weight: 600;">transformación paradigmática</span> en la educación del siglo XXI, yendo mucho más allá de la simple incorporación de dispositivos tecnológicos en el aula.</p>
+                <p>Es un <strong>CAMBIO CULTURAL Y PEDAGÓGICO</strong> que requiere repensar nuestras concepciones sobre enseñanza, aprendizaje y evaluación, colocando al estudiante en el centro como constructor activo de su propio conocimiento.</p>
+                <p>Los docentes deben evolucionar hacia roles de <strong>FACILITADORES DIGITALES, CURADORES DE CONTENIDO E INNOVADORES PEDAGÓGICOS</strong>, guiando a los estudiantes en el desarrollo de competencias críticas para un mundo hiperconectado.</p>
+                <p>El éxito no radica en la cantidad de tecnología disponible, sino en la <span style="color: #dc2626; font-weight: 600;">calidad de la integración pedagógica</span>, la pertinencia de las estrategias metodológicas y el impacto medible en los aprendizajes significativos.</p>
+                <p>La <strong>brecha digital</strong> sigue siendo nuestro mayor desafío: debemos trabajar colectivamente para democratizar el acceso y asegurar que todos los estudiantes, sin importar su contexto socioeconómico, puedan beneficiarse de las oportunidades que ofrece la informática educativa.</p>
+                <div class="audio-wave">
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                </div>
+                <p class="thank-you">¡GRACIAS POR SU ATENCIÓN!</p>
+                <p style="font-size: 22px; color: #6b7280; margin-top: 20px;">📧 Presentación creada para Tecnologías en el Diseño Curricular</p>
+                <p style="font-size: 20px; color: #7c3aed; margin-top: 10px; font-weight: 600;">Licdo. Martin Ferreras Melo</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Control de audio -->
+    <button class="audio-control" onclick="toggleAudio()" id="audioBtn">🔊</button>
+
+    <!-- Controles de navegación -->
+    <div class="controls">
+        <button class="control-btn" onclick="previousSlide()">◀</button>
+        <button class="control-btn" onclick="nextSlide()">▶</button>
+    </div>
+    
+    <div class="slide-counter">
+        <span id="currentSlide">1</span> / <span id="totalSlides">17</span>
+    </div>
+
+    <!-- Audio de fondo -->
+    <audio id="backgroundMusic" loop>
+        <source src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js" type="audio/mpeg">
+    </audio>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 17;
+        let audioPlaying = false;
+        let synth;
+        let bass;
+        let drums;
+        let melody;
+
+        // Inicializar Tone.js para música alegre y animada
+        function initAudio() {
+            // Sintetizador principal para melodía alegre
+            synth = new Tone.PolySynth(Tone.Synth, {
+                oscillator: {
+                    type: "triangle"
+                },
+                envelope: {
+                    attack: 0.05,
+                    decay: 0.1,
+                    sustain: 0.4,
+                    release: 0.8
+                }
+            }).toDestination();
+            synth.volume.value = -8;
+
+            // Bajo para ritmo
+            bass = new Tone.Synth({
+                oscillator: {
+                    type: "sine"
+                },
+                envelope: {
+                    attack: 0.01,
+                    decay: 0.2,
+                    sustain: 0.1,
+                    release: 0.5
+                }
+            }).toDestination();
+            bass.volume.value = -12;
+
+            // Sintetizador para acordes de fondo
+            const chords = new Tone.PolySynth(Tone.Synth, {
+                oscillator: {
+                    type: "sawtooth"
+                },
+                envelope: {
+                    attack: 0.1,
+                    decay: 0.3,
+                    sustain: 0.5,
+                    release: 1
+                }
+            }).toDestination();
+            chords.volume.value = -18;
+
+            // Melodía alegre y pegajosa (estilo educativo optimista)
+            const melodyPattern = [
+                // Compás 1-2: Introducción alegre
+                { time: "0:0", note: "C5", duration: "8n" },
+                { time: "0:0.5", note: "E5", duration: "8n" },
+                { time: "0:1", note: "G5", duration: "8n" },
+                { time: "0:1.5", note: "C6", duration: "8n" },
+                { time: "0:2", note: "B5", duration: "8n" },
+                { time: "0:2.5", note: "G5", duration: "8n" },
+                { time: "0:3", note: "E5", duration: "4n" },
+                
+                // Compás 3-4: Desarrollo
+                { time: "1:0", note: "D5", duration: "8n" },
+                { time: "1:0.5", note: "F5", duration: "8n" },
+                { time: "1:1", note: "A5", duration: "8n" },
+                { time: "1:1.5", note: "C6", duration: "8n" },
+                { time: "1:2", note: "B5", duration: "8n" },
+                { time: "1:2.5", note: "A5", duration: "8n" },
+                { time: "1:3", note: "G5", duration: "4n" },
+                
+                // Compás 5-6: Clímax
+                { time: "2:0", note: "E5", duration: "8n" },
+                { time: "2:0.5", note: "G5", duration: "8n" },
+                { time: "2:1", note: "C6", duration: "8n" },
+                { time: "2:1.5", note: "E6", duration: "8n" },
+                { time: "2:2", note: "D6", duration: "8n" },
+                { time: "2:2.5", note: "C6", duration: "8n" },
+                { time: "2:3", note: "B5", duration: "4n" },
+                
+                // Compás 7-8: Resolución
+                { time: "3:0", note: "A5", duration: "8n" },
+                { time: "3:0.5", note: "G5", duration: "8n" },
+                { time: "3:1", note: "F5", duration: "8n" },
+                { time: "3:1.5", note: "E5", duration: "8n" },
+                { time: "3:2", note: "D5", duration: "8n" },
+                { time: "3:2.5", note: "C5", duration: "8n" },
+                { time: "3:3", note: "C5", duration: "4n" }
+            ];
+
+            melody = new Tone.Part((time, note) => {
+                synth.triggerAttackRelease(note.note, note.duration, time);
+            }, melodyPattern).start(0);
+
+            // Línea de bajo rítmica
+            const bassPattern = [
+                { time: "0:0", note: "C2", duration: "4n" },
+                { time: "0:2", note: "C2", duration: "8n" },
+                { time: "0:3", note: "E2", duration: "8n" },
+                { time: "1:0", note: "G2", duration: "4n" },
+                { time: "1:2", note: "G2", duration: "8n" },
+                { time: "1:3", note: "D2", duration: "8n" },
+                { time: "2:0", note: "C2", duration: "4n" },
+                { time: "2:2", note: "E2", duration: "8n" },
+                { time: "2:3", note: "G2", duration: "8n" },
+                { time: "3:0", note: "F2", duration: "4n" },
+                { time: "3:2", note: "G2", duration: "4n" }
+            ];
+
+            const bassLine = new Tone.Part((time, note) => {
+                bass.triggerAttackRelease(note.note, note.duration, time);
+            }, bassPattern).start(0);
+
+            // Acordes de acompañamiento
+            const chordPattern = [
+                { time: "0:0", notes: ["C4", "E4", "G4"], duration: "2n" },
+                { time: "0:2", notes: ["C4", "E4", "G4"], duration: "2n" },
+                { time: "1:0", notes: ["G3", "B3", "D4"], duration: "2n" },
+                { time: "1:2", notes: ["G3", "B3", "D4"], duration: "2n" },
+                { time: "2:0", notes: ["C4", "E4", "G4"], duration: "2n" },
+                { time: "2:2", notes: ["A3", "C4", "E4"], duration: "2n" },
+                { time: "3:0", notes: ["F3", "A3", "C4"], duration: "2n" },
+                { time: "3:2", notes: ["G3", "B3", "D4"], duration: "2n" }
+            ];
+
+            const chordPart = new Tone.Part((time, chord) => {
+                chords.triggerAttackRelease(chord.notes, chord.duration, time);
+            }, chordPattern).start(0);
+
+            // Configuración del transporte
+            Tone.Transport.loop = true;
+            Tone.Transport.loopEnd = "4m";
+            Tone.Transport.bpm.value = 120; // Tempo alegre y energético
+        }
+
+        async function toggleAudio() {
+            if (!synth) {
+                initAudio();
+            }
+
+            if (!audioPlaying) {
+                await Tone.start();
+                Tone.Transport.start();
+                document.getElementById('audioBtn').textContent = '🔊';
+                audioPlaying = true;
+            } else {
+                Tone.Transport.stop();
+                document.getElementById('audioBtn').textContent = '🔇';
+                audioPlaying = false;
+            }
+        }
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            
+            if (n > totalSlides) {
+                currentSlide = 1;
+            }
+            if (n < 1) {
+                currentSlide = totalSlides;
+            }
+            
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+            });
+            
+            slides[currentSlide - 1].classList.add('active');
+            document.getElementById('currentSlide').textContent = currentSlide;
+
+            // Efecto de sonido alegre al cambiar diapositiva
+            if (audioPlaying && synth) {
+                synth.triggerAttackRelease(["E5", "G5", "C6"], "16n");
+            }
+        }
+
+        function nextSlide() {
+            currentSlide++;
+            showSlide(currentSlide);
+        }
+
+        function previousSlide() {
+            currentSlide--;
+            showSlide(currentSlide);
+        }
+
+        // Navegación con teclado
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowRight' || event.key === ' ') {
+                event.preventDefault();
+                nextSlide();
+            } else if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                previousSlide();
+            } else if (event.key === 'm' || event.key === 'M') {
+                toggleAudio();
+            }
+        });
+
+        // Inicializar contador
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        // Sonidos alegres al hacer hover en botones
+        document.querySelectorAll('.control-btn').forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                if (audioPlaying && synth) {
+                    synth.triggerAttackRelease("C6", "32n");
+                }
+            });
+        });
+
+        // Información de inicio
+        console.log('🎵 Presentación Multimedia - Informática Educativa');
+        console.log('🎶 Música alegre y educativa activada');
+        console.log('👤 Autor: Licdo. Martin Ferreras Melo');
+        console.log('🎮 Controles:');
+        console.log('   ➡️  Flecha derecha o Espacio: Siguiente diapositiva');
+        console.log('   ⬅️  Flecha izquierda: Diapositiva anterior');
+        console.log('   🎵 Tecla M: Activar/Desactivar música');
+        console.log('   🔊 Botón superior derecho: Control de audio');
+    </script>
+</body>
+</html>
